@@ -3,11 +3,18 @@ environment: bi-dev
 timezone: Asia/Shanghai # Verify the actual host timezone before use.
 
 worklog:
-  daily_target_hours: 8
-  daily_target_minutes: 480
-  require_exact_reconciliation: true
-  never_fabricate_time_to_reach_target: true
+  standard_hours_per_day: 8
+  standard_minutes_per_day: 480
+  actual_duration_may_be_below_standard: true
+  actual_duration_may_exceed_standard: true
+  preserve_overtime: true
+  never_fabricate_time: true
   require_explicit_user_confirmation: true
+  unassigned_bucket:
+    enabled: true
+    name: "待分配"
+    is_jira_issue: false
+    submit_to_jira_by_default: false
 
 user:
   git_names: []
@@ -33,6 +40,7 @@ jira:
     search_by_code_and_session_context: true
     brand_support_issue_mapping: {}
     sprint_daily_support_issue: "" # Set the verified Jira key locally.
+    optional_unassigned_holding_issue: "" # Leave blank; only use after explicit user approval.
     verify_issue_project_and_status: true
     ask_when_unresolved: true
   worklog:
