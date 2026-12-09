@@ -2,12 +2,27 @@
 
 - Environment: bi-dev
 - Timezone:
+- Daily target: 8h / 480m
 - Trigger: manual
 - Repositories scanned:
+- Pi sessions inspected:
+- Herdr panes/agents inspected:
 
-## 1. Summary
+## 1. Daily reconciliation
 
-## 2. Repository activity
+| Metric | Duration |
+|---|---:|
+| Evidence-backed work | |
+| Unallocated shortfall / excess | |
+| Daily target | 8h |
+| Draft total | |
+
+## 2. Session timeline
+
+| Time interval | Project/repository | Session/agent | Work topic | Candidate issue | Evidence/confidence |
+|---|---|---|---|---|---|
+
+## 3. Repository activity
 
 ### repository-name
 
@@ -17,25 +32,32 @@
 | Commit | Time | Subject | Changed paths | Candidate issue |
 |---|---|---|---|---|
 
-## 3. Jira issue mapping
+## 4. Work item and Jira mapping
 
-| Issue | Title | Evidence | Confidence | Notes |
-|---|---|---|---|---|
-
-## 4. Non-commit work
-
-| Activity | Issue | User/session evidence | Duration |
-|---|---|---|---|
-
-## 5. Worklog draft — NOT SUBMITTED
-
-| Issue | Duration | Started (timezone) | Comment | Evidence | Duplicate check | Status |
+| Work item | Code? | Order/document | Brand | Jira issue | Mapping evidence | Confidence |
 |---|---|---|---|---|---|---|
 
-## 6. Questions requiring user input
+## 5. Non-code work
 
-## 7. Jira write verification
+| Activity | Session/incident evidence | Jira issue | Duration |
+|---|---|---|---|
 
+## 6. Worklog draft — NOT SUBMITTED
+
+| Issue | Category | Duration | Running total | Started (timezone) | Comment | Evidence | Duplicate check | Status |
+|---|---|---:|---:|---|---|---|---|---|
+
+## 7. Questions / unresolved items
+
+- Missing brand-support mapping:
+- Missing Sprint Daily Support issue:
+- Unresolved issue association:
+- Missing/ambiguous duration:
+- Other:
+
+## 8. Jira write verification
+
+- User approval:
 - Approved entries:
 - Created entries:
 - Verification:
