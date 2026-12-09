@@ -1,0 +1,33 @@
+# Safe template only. Copy to a local, ignored config file and fill in host-specific values.
+environment: bi-dev
+timezone: Asia/Shanghai # Verify the actual host timezone before use.
+user:
+  git_names: []
+  git_emails: []
+
+repositories:
+  # Add explicit absolute paths. Never use a broad home-directory glob.
+  allowlist: []
+  exclude: []
+
+jira:
+  connection_name: jira-prod
+  enabled: false # Enable only after verifying the local MCP connection and permissions.
+  worklog:
+    draft_only_by_default: true
+    require_explicit_user_confirmation: true
+    check_existing_worklogs: true
+    update_existing: false
+    delete_existing: false
+    auto_round_duration: false
+    allow_commit_span_as_duration: false
+
+execution:
+  trigger: manual
+  scan_vps: false
+  max_diff_context: concise
+  read_only_by_default: true
+
+reports:
+  output_dir: ./reports/worklogs
+  commit_reports: false
