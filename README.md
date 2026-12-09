@@ -90,3 +90,34 @@ See [deployment guide](workflows/deployment.md) and [bi-dev example](configs/bi-
 ## Status
 
 Initial framework. Implement and validate the Lead + Daily Worklog path first. Add or enable other specialists incrementally.
+
+
+## Pi role launcher
+
+A small launcher is provided at [bin/pi-agent](bin/pi-agent) so you can start Pi with a role prompt without changing shell startup files.
+
+After cloning the repository, make it executable once:
+
+```bash
+chmod +x ~/tools/engineering-agents/bin/pi-agent
+```
+
+Run it by its path from any working directory:
+
+```bash
+~/tools/engineering-agents/bin/pi-agent
+~/tools/engineering-agents/bin/pi-agent lead
+~/tools/engineering-agents/bin/pi-agent investigator
+~/tools/engineering-agents/bin/pi-agent regression
+~/tools/engineering-agents/bin/pi-agent worklog
+~/tools/engineering-agents/bin/pi-agent test
+~/tools/engineering-agents/bin/pi-agent curator
+```
+
+With no role argument, it displays an interactive role menu. Additional arguments are passed to Pi, so an existing session can be resumed, for example:
+
+```bash
+~/tools/engineering-agents/bin/pi-agent lead --session <session-id>
+```
+
+If the repository is installed in a non-default location, set `ENGINEERING_AGENTS_DIR` to its path. The launcher does not modify `~/.bashrc`, create Herdr agents, or grant additional MCP permissions.
