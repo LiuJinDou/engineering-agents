@@ -1,6 +1,14 @@
 # Safe template only. Copy to a local, ignored config file and fill in host-specific values.
 environment: bi-dev
 timezone: Asia/Shanghai # Verify the actual host timezone before use.
+
+worklog:
+  daily_target_hours: 8
+  daily_target_minutes: 480
+  require_exact_reconciliation: true
+  never_fabricate_time_to_reach_target: true
+  require_explicit_user_confirmation: true
+
 user:
   git_names: []
   git_emails: []
@@ -10,9 +18,23 @@ repositories:
   allowlist: []
   exclude: []
 
+sessions:
+  inspect_pi_sessions: true
+  inspect_herdr_activity: true
+  # Discover actual session storage/CLI from installed versions; do not assume paths.
+  exclude_idle_gaps: true
+  deduplicate_overlapping_sessions: true
+
 jira:
   connection_name: jira-prod
   enabled: false # Enable only after verifying the local MCP connection and permissions.
+  issue_resolution:
+    direct_issue_key_first: true
+    search_by_code_and_session_context: true
+    brand_support_issue_mapping: {}
+    sprint_daily_support_issue: "" # Set the verified Jira key locally.
+    verify_issue_project_and_status: true
+    ask_when_unresolved: true
   worklog:
     draft_only_by_default: true
     require_explicit_user_confirmation: true
@@ -21,6 +43,8 @@ jira:
     delete_existing: false
     auto_round_duration: false
     allow_commit_span_as_duration: false
+    allow_commit_count_as_duration: false
+    allow_diff_size_as_duration: false
 
 execution:
   trigger: manual
