@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Launch a Pi session with one Engineering Agent role prompt.
+set -euo pipefail
+
+REPO_DIR="${ENGINEERING_AGENTS_DIR:-$HOME/tools/engineering-agents}"
+ROLE=""
+
+usage() {
+  cat <<'USAGE'
+Usage:
+  pi-agent                 Choose a role interactively
+  pi-agent lead [pi args...]
+  pi-agent investigator [pi args...]
+  pi-agent regression [pi args...]
+  pi-agent worklog [pi args...]
+  pi-agent test [pi args...]
+  pi-agent curator [pi args...]
+  pi-agent normal [pi args...]
+
+Roles:
+  lead          Engineering Lead
+  investigator  Brand Investigator
+  regression    Brand Regression
+  worklog       Daily Worklog
+  test          Brand Test Runner
+  curator       Knowledge Curator
+  normal        Start regular Pi without an extra role prompt
+USAGE
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+if [[ $# -eq 0 ]]; then
+  echo "Select an Engineering Agent role:"
+  select choice in lead investigator regression worklog test curator normal; do
+    if [[ -n "${choice:-}" ]]; then
+      set -- "$choice"
+      break
+    fi
+    echo "Invalid selection. Try again."
+  done
+fi
+
+case "${1:-}" in
+  lead)         ROLE="engineering-lead" ;;
+  investigator) ROLE="brand-investigator" ;;
+  regression)   ROLE="brand-regression" ;;
+  worklog)      ROLE="daily-worklog" ;;
+  test)         ROLE="brand-test-runner" ;;
+  curator)      ROLE="knowledge-curator" ;;
+  normal)
+    shift
+    exec pi "$@"
+    ;;
+  *)
+    # Preserve normal Pi CLI behavior for unrecognized arguments/options.
+    exec pi "$@"
+    ;;
+esac
+
+shift
+ROLE_FILE="$REPO_DIR/roles/$ROLE/ROLE.md"
+
+if [[ ! -r "$ROLE_FILE" ]]; then
+  echo "Role file not found or unreadable: $ROLE_FILE" >&2
+  echo "Set ENGINEERING_AGENTS_DIR if the repository is not at $REPO_DIR" >&2
+  exit 1
+fi
+
+ROLE_PROMPT="$(cat "$ROLE_FILE")"
+exec pi "$@" --append-system-prompt "$ROLE_PROMPT"
