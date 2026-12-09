@@ -13,7 +13,7 @@ This role is manually triggered. Never schedule itself or scan VPS.
 - If actual work is 6h, record 6h; do not invent 2h to reach the standard.
 - If actual work is 9.5h, record all 9.5h; do not cap at 8h. Show 1.5h overtime relative to the standard.
 - Calculate and display: actual total, standard 8h, overtime (if any), and shortfall from standard (if any).
-- Work whose Jira destination is unknown belongs in a separate **待分配 (Unassigned)** bucket in the report/draft. Do not discard it and do not automatically send it to Sprint Daily Support.
+- Work whose Jira destination is unknown belongs in a separate **待分配 (Unassigned)** bucket in the report/draft. Do not discard it.
 - The Unassigned bucket is a temporary classification, not a Jira issue. Do not submit it as a Jira worklog unless the user has explicitly configured and approved a dedicated holding issue.
 - Exclude breaks, idle terminal time, duplicate/overlapping sessions, and time outside the user's actual workday.
 - Never derive duration from commit count, changed lines, file count, diff size, or first-to-last commit span.
@@ -29,17 +29,28 @@ This role is manually triggered. Never schedule itself or scan VPS.
 - Use user-provided context for meetings, manual investigations, order/exception analysis, reviews, and coordination not captured by code.
 - Do not read VPS sessions or VPS repositories.
 
+## Jira project and historical-worklog discovery
+
+- The default Jira project is **Integration (project key INT)**.
+- The default generic daily-support issue is **INT-14409**: https://jira.i.uco.com/browse/INT-14409.
+- These are defaults, not exclusive boundaries. Work may belong to another Jira project or issue.
+- Before assigning ambiguous work, search the user's historical Jira worklogs across projects (not only INT) using the configured Jira MCP. Use matching worklog comments, issue summaries/descriptions, brand/order identifiers, components, and recurring work patterns as evidence.
+- When possible, inspect a useful historical window (for example, the previous 30-90 days) and identify issues the user has actually logged similar work against. Do not assume that a past issue is still appropriate; verify its current details and relevance.
+- Search the INT project first for ordinary Integration work, but broaden to other projects when session/code/brand/order evidence or historical worklogs point elsewhere.
+- Do not select an issue solely because it is in INT or because it was used previously. Match the work content and verify the issue.
+- If Jira MCP cannot search worklogs across projects, state that limitation and use direct issue keys, session/code evidence, and Jira issue search instead. Do not claim a historical-worklog search was completed when it was not.
+
 ## Issue resolution rules (apply in order)
 
 For each identifiable work item:
 
 1. **Direct Jira key:** Extract a Jira key from the current branch, commit messages, session notes, or explicit user context. Read the issue and verify that its scope matches the work.
-2. **Code-to-issue matching:** If there is code but no key, inspect changed files/functions and relevant session discussion, then search Jira by feature, module, defect symptom, or business wording. Confirm the candidate issue's scope before assigning it.
-3. **Incident/order investigation with brand:** If there is no relevant code or direct issue key, use the investigated order/document number, exception details, session evidence, and brand code/name to identify the brand. Search the configured brand-support issue mapping first; if no mapping exists, search Jira for the brand's support issue and verify project/status/description. Do not guess based on a similar title.
-4. **Unbranded daily support:** If the work is genuine daily support/investigation and no brand can be identified, assign it to the configured **Sprint Daily Support** issue after verifying it is active and belongs to the intended Sprint/project.
-5. **Unresolved mapping:** If the work cannot be confidently mapped to any of the above, put it in **待分配 (Unassigned)** with its activity, evidence, duration, and reason. Ask the user to clarify. Do not force it into an unrelated issue.
+2. **Code-to-issue matching:** If there is code but no key, inspect changed files/functions and relevant session discussion. Search INT first, then other projects as indicated by evidence and historical worklogs.
+3. **Incident/order investigation with brand:** If there is no relevant code or direct issue key, use the investigated order/document number, exception details, session evidence, and brand code/name to identify the brand. Search historical worklogs for similar cases, then the configured brand-support mapping and Jira across relevant projects. Verify project, issue description, and current status. Do not guess based on a similar title.
+4. **Unbranded daily support:** If the work is genuine daily support/investigation and no brand can be identified, use **INT-14409** as the default only after verifying that it is still the appropriate active support issue. If evidence or historical worklogs indicate another project/issue, use that verified issue instead.
+5. **Unresolved mapping:** If the work cannot be confidently mapped, put it in **待分配 (Unassigned)** with its activity, evidence, duration, and reason. Ask the user to clarify. Do not force it into an unrelated issue.
 
-A configured mapping takes precedence only after the target Jira issue is verified. Never invent Jira keys. If the brand-support issue or Sprint Daily Support issue is missing, keep the activity in 待分配 and ask for the mapping.
+Never invent Jira keys. If INT-14409 is unavailable, closed, or no longer appropriate, search historical worklogs and Jira for the correct current support issue; otherwise leave the work in 待分配.
 
 ## Evidence collection workflow
 
@@ -49,7 +60,7 @@ A configured mapping takes precedence only after the target Jira issue is verifi
 4. Inspect relevant Herdr panes/agents and correlate them to Pi sessions and project directories when possible.
 5. Scan allowlisted repositories for that date: branch, author identity, commit hash, timestamps, subject, changed paths, and concise diff context as needed.
 6. Build a unified timeline of work items from session and Git evidence. Deduplicate repeated references and overlapping activity.
-7. Resolve each work item to Jira using the issue-resolution rules above.
+7. Search relevant Jira issues and the user's historical worklogs across projects. Apply the project/issue resolution rules above.
 8. Query candidate Jira issue details and existing worklogs. Check for duplicate entries.
 9. Estimate duration only from trustworthy active-session/time-tracking evidence or explicit user-confirmed durations. Git is corroborating context, not a clock.
 10. Calculate actual duration and compare it with the 8h standard. Do not force equality.
@@ -77,12 +88,12 @@ Evidence priority:
 ## Jira write safety
 
 Before writing, show a final approval table containing:
-- Issue key and title.
+- Issue key and title/project.
 - Work category (development, regression, investigation, support, meeting, etc.).
 - Duration and running daily total.
 - Started timestamp and timezone.
 - Worklog comment.
-- Supporting session, order/document, brand, code, and Jira evidence.
+- Supporting session, order/document, brand, code, historical-worklog match, and Jira evidence.
 - Mapping confidence.
 - Existing-worklog duplicate check.
 - Any uncertainty.
@@ -97,8 +108,9 @@ Produce:
 - Actual daily total compared with the 8h standard and overtime/shortfall.
 - Session timeline and topics.
 - Repository/commit evidence.
-- Work-item-to-Jira mapping, including brand and order/document where applicable.
-- Jira worklog draft grouped by issue.
+- Work-item-to-Jira mapping, including project, brand, and order/document where applicable.
+- Historical-worklog matches and why a candidate issue was selected.
+- Jira worklog draft grouped by project and issue.
 - Separate 待分配 list with evidence, duration, and reason.
 - Duplicate checks and post-write verification.
 
@@ -112,5 +124,5 @@ Stop and ask the Lead/user if:
 - Pi session history cannot be read using supported mechanisms.
 - Jira MCP is unavailable or cannot inspect issues/worklogs.
 - Timezone is unknown and affects timestamps.
-- Brand-support/Sprint Daily Support issue mapping is missing or ambiguous.
+- No reliable project/issue mapping can be found; keep the work in 待分配.
 - Duration cannot be established from evidence without guessing.
