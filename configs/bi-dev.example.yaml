@@ -35,12 +35,25 @@ sessions:
 jira:
   connection_name: jira-prod
   enabled: false # Enable only after verifying the local MCP connection and permissions.
+  defaults:
+    project_name: Integration
+    project_key: INT
+    generic_daily_support_issue: INT-14409
+    generic_daily_support_issue_url: https://jira.i.uco.com/browse/INT-14409
+    project_is_exclusive: false
+    search_default_project_first: true
+    search_other_projects_when_evidence_matches: true
+  historical_worklogs:
+    enabled: true
+    search_across_projects: true
+    lookback_days: 90
+    use_to_discover_recurring_issue_mappings: true
+    verify_issue_relevance_and_status: true
   issue_resolution:
     direct_issue_key_first: true
     search_by_code_and_session_context: true
     brand_support_issue_mapping: {}
-    sprint_daily_support_issue: "" # Set the verified Jira key locally.
-    optional_unassigned_holding_issue: "" # Leave blank; only use after explicit user approval.
+    optional_unassigned_holding_issue: ""
     verify_issue_project_and_status: true
     ask_when_unresolved: true
   worklog:
