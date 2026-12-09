@@ -1,0 +1,15 @@
+# Local machine configuration and secrets
+local/
+*.local.yaml
+*.local.yml
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Generated reports and runtime artifacts
+reports/
+logs/
+*.log
+.DS_Store
