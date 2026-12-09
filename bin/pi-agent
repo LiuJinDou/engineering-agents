@@ -2,7 +2,9 @@
 # Launch a Pi session with one Engineering Agent role prompt.
 set -euo pipefail
 
-REPO_DIR="${ENGINEERING_AGENTS_DIR:-$HOME/tools/engineering-agents}"
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+REPO_DIR="${ENGINEERING_AGENTS_DIR:-$(dirname "$SCRIPT_DIR")}"
 ROLE=""
 
 usage() {
