@@ -1,0 +1,92 @@
+# Engineering Agents
+
+A reusable role and workflow framework for a human-supervised engineering AI team powered by Pi and Herdr.
+
+## Goals
+
+- Give the user one entry point: **Engineering Lead**.
+- Delegate focused work to specialist agents with explicit responsibilities and handoff contracts.
+- Reuse role definitions and workflow documentation across independent environments.
+- Keep machine-specific configuration, credentials, and company-private knowledge outside this repository.
+- Require human approval for consequential actions, especially Jira worklog writes, production changes, releases, and business decisions.
+
+## Architecture
+
+```text
+User
+  |
+  v
+Engineering Lead
+  |-- Daily Worklog
+  |-- Brand Regression
+  |-- Brand Investigator
+  |-- Brand Test Runner
+  '-- Knowledge Curator
+
+Shared Git repository:
+  roles/ + workflows/ + templates/ + config examples
+
+Each machine (independent):
+  Herdr runtime + Pi runtime + local MCP connections
+  local project allowlist + local secrets + private engineering knowledge
+```
+
+This repository defines **what each role is responsible for and how it should work**. It does not itself register persistent agents in Herdr, start Pi processes, grant tool permissions, or provide MCP credentials. Those are configured independently on each machine.
+
+## Roles
+
+| Role | Responsibility |
+|---|---|
+| [Engineering Lead](roles/engineering-lead/ROLE.md) | Intake, planning, delegation, coordination, final report |
+| [Daily Worklog](roles/daily-worklog/ROLE.md) | Git activity analysis and Jira worklog draft/reconciliation |
+| [Brand Regression](roles/brand-regression/ROLE.md) | Regression planning and execution based on brand rules and code changes |
+| [Brand Investigator](roles/brand-investigator/ROLE.md) | Evidence-based investigation of brand/order integration issues |
+| [Brand Test Runner](roles/brand-test-runner/ROLE.md) | Test data preparation, test execution, and evidence collection |
+| [Knowledge Curator](roles/knowledge-curator/ROLE.md) | Curate verified, reusable engineering knowledge |
+
+## Operating principles
+
+1. **Lead is the only default user-facing coordinator.** Specialists report to Lead; they do not independently expand scope.
+2. **One task, one accountable owner.** Lead may ask multiple specialists for independent evidence, but assigns one owner for each deliverable.
+3. **Evidence before conclusions.** Distinguish observed facts, inferences, assumptions, and unknowns.
+4. **Environment boundaries are strict.** bi-dev and VPS are separate execution environments. Never assume shared files, processes, MCP connections, credentials, models, or Herdr panes.
+5. **Least privilege.** A role prompt is not a security boundary. Enforce tool and credential permissions in the runtime/MCP configuration.
+6. **Human approval for consequential writes.** Never perform production changes, formal releases, Jira worklog writes, destructive operations, or business decisions without explicit approval.
+7. **No secrets in Git.** Never commit tokens, passwords, private keys, connection strings, customer data, or internal company records.
+8. **Knowledge must be verified.** Do not turn a one-off hypothesis into a general rule.
+
+## Repository layout
+
+- `roles/`: role contracts and prompt guidance.
+- `workflows/`: repeatable task procedures and approval gates.
+- `templates/`: reusable report formats.
+- `configs/`: safe examples only; actual host-specific config stays local.
+
+## Deployment model
+
+Clone this repository independently on each machine. Each machine maintains its own local runtime configuration and enabled roles. Start with Engineering Lead and only the specialist roles needed for the task.
+
+Suggested local layout (adapt to the machine; this is not enforced):
+
+```text
+engineering-agents/
+  roles/
+  workflows/
+  templates/
+  configs/                 # tracked examples only
+  local/                   # ignored, machine-specific
+  reports/                 # ignored, generated reports
+```
+
+See [deployment guide](workflows/deployment.md) and [bi-dev example](configs/bi-dev.example.yaml).
+
+## Safety and approval
+
+- Read-only inspection may proceed within the configured repository and tool allowlist.
+- Jira worklog creation requires a complete draft and explicit user confirmation.
+- Production database writes, production file operations, releases, and destructive changes require explicit approval at the point of action.
+- If an operation cannot be verified after execution, report it as unverified rather than successful.
+
+## Status
+
+Initial framework. Implement and validate the Lead + Daily Worklog path first. Add or enable other specialists incrementally.
