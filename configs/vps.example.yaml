@@ -1,0 +1,15 @@
+# Safe template only. VPS is an independent runtime and is not in the initial Daily Worklog scope.
+environment: vps
+timezone: UTC # Replace with the verified host timezone.
+repositories:
+  allowlist: []
+  exclude: []
+
+execution:
+  trigger: manual
+  read_only_by_default: true
+
+notes:
+  - Configure VPS Pi, Herdr, models, and MCP independently from bi-dev.
+  - Daily Worklog is disabled for VPS in the initial rollout.
+  - Never copy secrets or local runtime configuration into this repository.
