@@ -11,9 +11,11 @@
 ## 1. Preconditions
 
 - Verify host identity is bi-dev.
-- Load local repository allowlist, Git identities, timezone, Jira connection, brand-support mappings, and Sprint Daily Support issue key.
-- Confirm Pi session history and Herdr activity can be inspected using the installed versions' supported commands/APIs.
-- If a required mapping is absent, continue collecting evidence but put affected work in 待分配.
+- Load local repository allowlist, Git identities, timezone, Jira connection, brand-support mappings, and Jira project defaults.
+- Default project: **Integration (INT)**.
+- Default generic daily-support issue: **INT-14409** (https://jira.i.uco.com/browse/INT-14409).
+- Treat INT and INT-14409 as defaults, not exclusive constraints. Other Jira projects may be used when the evidence points there.
+- Confirm Pi session history, Herdr activity, and Jira issue/worklog search can be inspected using the installed versions' supported commands/APIs.
 
 ## 2. Reconstruct the day's work
 
@@ -26,17 +28,26 @@ Build a chronological work timeline from:
 
 Do not assume an entire Pi session's elapsed time was active work. Remove idle gaps and duplicate/overlapping time. Git timestamps corroborate activity but never define duration.
 
-## 3. Resolve each work item to Jira
+## 3. Discover project and issue from evidence
 
-Apply this priority:
+For each work item:
 
-1. Direct Jira key in branch, commit, session, or user context; verify issue scope.
-2. If code exists but no key, inspect code changes and session context, search Jira by feature/module/defect wording, and verify the matching issue.
-3. If there is no code/direct key but an exception/order investigation identifies a brand, look up that brand's configured support issue; if absent, search Jira and verify the correct brand-support issue.
-4. If it is daily support and no brand can be identified, use the configured Sprint Daily Support issue only after verifying it is the intended active issue/Sprint.
-5. If no reliable mapping is found, place the activity in **待分配 (Unassigned)** with its evidence, duration, and reason. Ask the user for clarification; do not discard it or assign it to an unrelated issue.
+1. Use a direct Jira key from branch, commit, session, or user context when available; verify issue scope.
+2. For code changes without a key, inspect changed code and session context. Search **Integration (INT)** first, then broaden to other projects if code/module/feature evidence suggests it.
+3. For order/exception investigation, identify order/document number and brand. Search the user's historical worklogs across projects for similar brand/order/exception descriptions; then inspect the candidate issue and configured brand-support mapping.
+4. For unbranded daily support, use **INT-14409** as the default fallback after verifying the issue is still appropriate and active.
+5. If evidence or historical worklogs indicate another project or issue, select that verified issue instead of forcing INT-14409.
+6. If no reliable destination is found, put the activity in **待分配**. Do not discard it or assign it to an unrelated issue.
 
-Never invent an issue key. Do not assume a brand-support issue or Sprint Daily Support issue from a title alone. Missing mappings leave work in 待分配.
+### Historical worklog lookup
+
+- Search the user's historical Jira worklogs across projects when the available Jira MCP supports it.
+- Prefer similar worklog comments, issue summaries/descriptions, brand/order identifiers, and recurring issue patterns.
+- A practical initial lookback is 30-90 days; expand if the work pattern is infrequent.
+- Verify the current issue details/status and that the new work actually belongs there.
+- If cross-project worklog search is unavailable, state this and continue with other evidence. Do not pretend the lookup happened.
+
+Never invent an issue key or rely on project membership alone.
 
 ## 4. Calculate actual duration
 
@@ -52,12 +63,12 @@ Never invent an issue key. Do not assume a brand-support issue or Sprint Daily S
 ## 5. Draft
 
 For each Jira-mapped worklog show:
-- Issue key/title and verified project/Sprint context.
+- Project, issue key/title, and verified project/Sprint context.
 - Work category.
 - Duration and running daily total.
 - Started timestamp with timezone.
 - Worklog comment in concise business/engineering language.
-- Evidence: Pi session, Herdr agent/pane, branch/commit, code paths, order/document, brand.
+- Evidence: Pi session, Herdr agent/pane, branch/commit, code paths, order/document, brand, and historical-worklog match.
 - Mapping and duration confidence.
 - Existing-worklog duplicate check.
 - Questions or unresolved details.
