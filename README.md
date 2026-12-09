@@ -94,30 +94,37 @@ Initial framework. Implement and validate the Lead + Daily Worklog path first. A
 
 ## Pi role launcher
 
-A small launcher is provided at [bin/pi-agent](bin/pi-agent) so you can start Pi with a role prompt without changing shell startup files.
-
-After cloning the repository, make it executable once:
+A small launcher is provided at [bin/pi-agent](bin/pi-agent). Install it as a user command from the repository root:
 
 ```bash
-chmod +x ~/tools/engineering-agents/bin/pi-agent
+make pi-agent
 ```
 
-Run it by its path from any working directory:
+This creates or refreshes the symlink `~/.local/bin/pi-agent`. If `~/.local/bin` is already in `PATH`, you can immediately run the command from any directory:
 
 ```bash
-~/tools/engineering-agents/bin/pi-agent
-~/tools/engineering-agents/bin/pi-agent lead
-~/tools/engineering-agents/bin/pi-agent investigator
-~/tools/engineering-agents/bin/pi-agent regression
-~/tools/engineering-agents/bin/pi-agent worklog
-~/tools/engineering-agents/bin/pi-agent test
-~/tools/engineering-agents/bin/pi-agent curator
+pi-agent
+pi-agent lead
+pi-agent investigator
+pi-agent regression
+pi-agent worklog
+pi-agent test
+pi-agent curator
+pi-agent normal
 ```
 
 With no role argument, it displays an interactive role menu. Additional arguments are passed to Pi, so an existing session can be resumed, for example:
 
 ```bash
-~/tools/engineering-agents/bin/pi-agent lead --session <session-id>
+pi-agent lead --session <session-id>
 ```
 
-If the repository is installed in a non-default location, set `ENGINEERING_AGENTS_DIR` to its path. The launcher does not modify `~/.bashrc`, create Herdr agents, or grant additional MCP permissions.
+If `~/.local/bin` is not in `PATH`, the Make target prints the one-line command needed to enable it in the current shell. It deliberately does not edit `.bashrc`, `.profile`, or other shell startup files. The launcher resolves the repository through its symlink, so the repository does not need to be located at a hard-coded path. You can override the location with `ENGINEERING_AGENTS_DIR` if needed.
+
+Remove the installed command with:
+
+```bash
+make uninstall-pi-agent
+```
+
+The launcher does not modify the original `pi` command, create Herdr agents, or grant additional MCP permissions.
