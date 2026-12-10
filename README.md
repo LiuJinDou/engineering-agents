@@ -128,3 +128,37 @@ make uninstall-pi-agent
 ```
 
 The launcher does not modify the original `pi` command, create Herdr agents, or grant additional MCP permissions.
+
+
+## Magpie Subagents
+
+Magpie-importable agent definitions live in `subagents/`. Each Markdown file begins with YAML front matter containing both required fields:
+
+```yaml
+---
+name: brand-regression
+description: 根据品牌方案和代码改动执行品牌回归并输出证据。
+---
+```
+
+Import the files from the `subagents/` directory in Magpie. Start with `engineering-lead.md`, then import the specialist agents you need. Keep the filename and front-matter `name` aligned. After updating a file in GitHub, refresh/re-import that Subagent in Magpie if it does not auto-sync.
+
+A **Role** defines responsibilities and boundaries; a **Subagent** is the independently invokable agent prompt that implements a role. Skills provide reusable capabilities/knowledge; workflows define the sequence and handoffs between agents. A Markdown prompt does not itself grant tools, MCP permissions, credentials, or start a runtime process.
+
+### Available Subagents
+
+| File | Responsibility |
+|---|---|
+| [engineering-lead](subagents/engineering-lead.md) | Intake, delegation and delivery coordination |
+| [brand-regression](subagents/brand-regression.md) | Brand scenario regression |
+| [brand-investigator](subagents/brand-investigator.md) | Evidence-based brand/order investigation |
+| [brand-test-runner](subagents/brand-test-runner.md) | Test data and test execution |
+| [backend-developer](subagents/backend-developer.md) | Backend implementation |
+| [frontend-developer](subagents/frontend-developer.md) | H5/Web implementation |
+| [api-tester](subagents/api-tester.md) | API contract and response testing |
+| [apifox-manager](subagents/apifox-manager.md) | Apifox documentation and CLI synchronization |
+| [code-reviewer](subagents/code-reviewer.md) | Independent code review |
+| [daily-worklog](subagents/daily-worklog.md) | Evidence-based Jira worklog draft |
+| [knowledge-curator](subagents/knowledge-curator.md) | Verified engineering knowledge curation |
+
+The repository contains reusable prompts only. Keep company-private business rules, credentials, environment URLs, and customer data in private local knowledge/configuration—not in this public repository.
